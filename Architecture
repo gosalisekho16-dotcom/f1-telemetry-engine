@@ -1,0 +1,78 @@
+System Architecture
+
+1. Overview
+
+F1 Telemetry Engine is designed as a distributed telemetry analysis platform.
+
+The system will receive telemetry from EA SPORTS F1 25 on Xbox Series X, process the data on a Windows host and present live information and engineering analysis through a responsive interface.
+
+2. System Components
+
+Xbox Series X
+
+- Runs F1 25.
+- Broadcasts telemetry using the game's UDP telemetry interface.
+- Provides vehicle, session, lap, motion and setup information where available.
+
+Windows 11 Host
+
+- Receives UDP telemetry packets.
+- Validates and parses incoming packets.
+- Processes and synchronises telemetry.
+- Records sessions and lap data.
+- Provides a local API for connected devices.
+
+Android Interface
+
+- Connects to the Windows host over the local Wi-Fi network.
+- Displays live telemetry.
+- Provides lap comparisons and engineering workspaces.
+- Allows access to saved sessions and reports.
+
+3. Planned Technology
+
+Component| Technology
+Telemetry receiver| C# / .NET
+Packet processing| C#
+Local API| HTTP / WebSocket
+Interface| React / TypeScript
+Data storage| SQLite
+Visualisation| Plotly.js
+
+4. Data Flow
+
+Xbox Series X → UDP Telemetry → Windows Receiver → Processing Engine → Local API → Android Interface
+
+5. Engineering Workspaces
+
+- Overview
+- Lap Performance
+- Race Strategy
+- Engineering
+- Career Development
+- Data Library
+
+6. Data Integrity
+
+The platform must distinguish between:
+
+- Raw telemetry: values received directly from the game.
+- Derived measurements: values calculated from telemetry.
+- Engineering estimates: interpretations based on measurable inputs.
+
+Estimated values must never be presented as directly measured values.
+
+7. Development Priorities
+
+1. Confirm Windows hardware compatibility.
+2. Establish UDP communication.
+3. Build and validate the telemetry packet parser.
+4. Display live telemetry.
+5. Record and replay sessions.
+6. Develop lap and sector analysis.
+7. Introduce engineering workspaces.
+8. Develop setup recommendations.
+
+8. Current Status
+
+Architecture documentation is in progress. No telemetry receiver or analysis modules have been implemented yet.
